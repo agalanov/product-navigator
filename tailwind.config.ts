@@ -13,7 +13,25 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Roboto', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+      },
       colors: {
+        ms: {
+          header: "hsl(var(--ms-header-bg))",
+          "header-foreground": "hsl(var(--ms-header-foreground))",
+          sidebar: "hsl(var(--ms-sidebar-bg))",
+          "sidebar-hover": "hsl(var(--ms-sidebar-hover))",
+          "sidebar-active": "hsl(var(--ms-sidebar-active))",
+          "sidebar-text": "hsl(var(--ms-sidebar-text))",
+          "sidebar-active-text": "hsl(var(--ms-sidebar-active-text))",
+          toolbar: "hsl(var(--ms-toolbar-bg))",
+          link: "hsl(var(--ms-link))",
+          success: "hsl(var(--ms-success))",
+          warning: "hsl(var(--ms-warning))",
+          "field-label": "hsl(var(--ms-field-label))",
+          "section-border": "hsl(var(--ms-section-border))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

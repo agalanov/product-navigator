@@ -14,7 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      products: {
+        Row: {
+          article_number: string | null
+          barcode: string | null
+          buy_price: number | null
+          country: string | null
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          min_stock: number | null
+          name: string
+          product_group: string | null
+          sale_price: number | null
+          supplier: string | null
+          unit: string | null
+          updated_at: string
+          vat_rate: string | null
+          volume: number | null
+          weight: number | null
+        }
+        Insert: {
+          article_number?: string | null
+          barcode?: string | null
+          buy_price?: number | null
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          min_stock?: number | null
+          name?: string
+          product_group?: string | null
+          sale_price?: number | null
+          supplier?: string | null
+          unit?: string | null
+          updated_at?: string
+          vat_rate?: string | null
+          volume?: number | null
+          weight?: number | null
+        }
+        Update: {
+          article_number?: string | null
+          barcode?: string | null
+          buy_price?: number | null
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          min_stock?: number | null
+          name?: string
+          product_group?: string | null
+          sale_price?: number | null
+          supplier?: string | null
+          unit?: string | null
+          updated_at?: string
+          vat_rate?: string | null
+          volume?: number | null
+          weight?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

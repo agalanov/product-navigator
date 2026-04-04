@@ -1,4 +1,7 @@
-import { ChevronDown, ImagePlus, Plus } from "lucide-react";
+import { ChevronDown, ImagePlus, Plus, X, Loader2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import type { ProductData } from "@/hooks/useProduct";
 
 interface Props {
@@ -6,14 +9,90 @@ interface Props {
   updateField: <K extends keyof ProductData>(field: K, value: ProductData[K]) => void;
 }
 
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+
 const ProductGeneralTab = ({ product, updateField }: Props) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  const imageUrl = product.image_url
+    ? `${SUPABASE_URL}/storage/v1/object/public/product-images/${product.image_url}`
+    : null;
+
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Выберите изображение");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const ext = file.name.split(".").pop();
+      const path = `${crypto.randomUUID()}.${ext}`;
+
+      const { error } = await supabase.storage
+        .from("product-images")
+        .upload(path, file, { upsert: true });
+
+      if (error) throw error;
+      updateField("image_url", path);
+      toast.success("Фото загружено");
+    } catch (err: any) {
+      toast.error("Ошибка загрузки: " + (err.message || "Неизвестная ошибка"));
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const handleRemoveImage = async () => {
+    if (product.image_url) {
+      await supabase.storage.from("product-images").remove([product.image_url]);
+    }
+    updateField("image_url", "");
+  };
+
   return (
     <div className="p-4 space-y-4">
       {/* Top section: Image + Main Fields */}
       <div className="flex gap-4">
-        <div className="w-36 h-36 border border-dashed border-border rounded bg-card flex flex-col items-center justify-center cursor-pointer hover:border-primary/50 transition-colors shrink-0">
-          <ImagePlus className="h-8 w-8 text-muted-foreground/40 mb-1" />
-          <span className="text-[11px] text-muted-foreground">Добавить фото</span>
+        <div className="relative w-36 h-36 shrink-0">
+          {imageUrl ? (
+            <div className="w-full h-full border border-border rounded bg-card overflow-hidden group">
+              <img src={imageUrl} alt="Фото товара" className="w-full h-full object-cover" />
+              <button
+                onClick={handleRemoveImage}
+                className="absolute top-1 right-1 w-5 h-5 bg-black/60 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <X className="h-3 w-3 text-white" />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              className="w-full h-full border border-dashed border-border rounded bg-card flex flex-col items-center justify-center cursor-pointer hover:border-primary/50 transition-colors"
+            >
+              {uploading ? (
+                <Loader2 className="h-8 w-8 text-muted-foreground/40 animate-spin" />
+              ) : (
+                <>
+                  <ImagePlus className="h-8 w-8 text-muted-foreground/40 mb-1" />
+                  <span className="text-[11px] text-muted-foreground">Добавить фото</span>
+                </>
+              )}
+            </button>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handleUpload}
+          />
         </div>
 
         <div className="flex-1 space-y-3">

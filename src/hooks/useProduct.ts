@@ -18,6 +18,7 @@ export interface ProductData {
   sale_price: string;
   buy_price: string;
   min_stock: string;
+  image_url: string;
 }
 
 const defaultProduct: ProductData = {

@@ -18,6 +18,7 @@ export interface ProductData {
   sale_price: string;
   buy_price: string;
   min_stock: string;
+  image_url: string;
 }
 
 const defaultProduct: ProductData = {
@@ -35,6 +36,7 @@ const defaultProduct: ProductData = {
   sale_price: "",
   buy_price: "",
   min_stock: "",
+  image_url: "",
 };
 
 export function useProduct(initialId?: string) {
@@ -69,6 +71,7 @@ export function useProduct(initialId?: string) {
         sale_price: product.sale_price ? Number(product.sale_price) : 0,
         buy_price: product.buy_price ? Number(product.buy_price) : 0,
         min_stock: product.min_stock ? Number(product.min_stock) : 0,
+        image_url: product.image_url || null,
       };
 
       if (productId) {

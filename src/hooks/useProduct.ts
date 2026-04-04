@@ -36,6 +36,7 @@ const defaultProduct: ProductData = {
   sale_price: "",
   buy_price: "",
   min_stock: "",
+  image_url: "",
 };
 
 export function useProduct(initialId?: string) {

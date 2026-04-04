@@ -5,12 +5,13 @@ import {
   Box
 } from "lucide-react";
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface MenuItem {
   icon: React.ElementType;
   label: string;
-  active?: boolean;
-  children?: { label: string; active?: boolean }[];
+  path?: string;
+  children?: { label: string; path?: string }[];
 }
 
 const menuItems: MenuItem[] = [
@@ -19,10 +20,9 @@ const menuItems: MenuItem[] = [
   { icon: ArrowDownLeft, label: "Закупки" },
   { 
     icon: Package, 
-    label: "Товары", 
-    active: true,
+    label: "Товары",
     children: [
-      { label: "Товары и услуги", active: true },
+      { label: "Товары и услуги", path: "/products" },
       { label: "Импорт" },
       { label: "Остатки" },
     ]
@@ -39,6 +39,12 @@ const menuItems: MenuItem[] = [
 
 const MsSidebar = () => {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ "Товары": true });
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path?: string) => path && location.pathname.startsWith(path);
+  const isParentActive = (item: MenuItem) =>
+    item.children?.some((c) => c.path && location.pathname.startsWith(c.path));
 
   return (
     <aside className="w-52 bg-card border-r border-border shrink-0 overflow-y-auto">
@@ -49,10 +55,12 @@ const MsSidebar = () => {
               onClick={() => {
                 if (item.children) {
                   setExpanded(prev => ({ ...prev, [item.label]: !prev[item.label] }));
+                } else if (item.path) {
+                  navigate(item.path);
                 }
               }}
               className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[13px] transition-colors ${
-                item.active 
+                isParentActive(item)
                   ? "bg-ms-sidebar-active text-ms-sidebar-active-text font-medium" 
                   : "text-ms-sidebar-text hover:bg-ms-sidebar-hover"
               }`}
@@ -70,8 +78,9 @@ const MsSidebar = () => {
                 {item.children.map((child) => (
                   <button
                     key={child.label}
+                    onClick={() => child.path && navigate(child.path)}
                     className={`w-full text-left px-3 py-1 text-[12px] transition-colors ${
-                      child.active 
+                      isActive(child.path)
                         ? "text-ms-sidebar-active-text font-medium" 
                         : "text-ms-sidebar-text hover:bg-ms-sidebar-hover"
                     }`}

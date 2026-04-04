@@ -71,6 +71,7 @@ export function useProduct(initialId?: string) {
         sale_price: product.sale_price ? Number(product.sale_price) : 0,
         buy_price: product.buy_price ? Number(product.buy_price) : 0,
         min_stock: product.min_stock ? Number(product.min_stock) : 0,
+        image_url: product.image_url || null,
       };
 
       if (productId) {

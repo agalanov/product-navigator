@@ -14,6 +14,144 @@ export type Database = {
   }
   public: {
     Tables: {
+      characteristic_values: {
+        Row: {
+          characteristic_id: string
+          id: string
+          sort_order: number
+          value: string
+        }
+        Insert: {
+          characteristic_id: string
+          id?: string
+          sort_order?: number
+          value?: string
+        }
+        Update: {
+          characteristic_id?: string
+          id?: string
+          sort_order?: number
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "characteristic_values_characteristic_id_fkey"
+            columns: ["characteristic_id"]
+            isOneToOne: false
+            referencedRelation: "product_characteristics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      modification_values: {
+        Row: {
+          characteristic_value_id: string
+          id: string
+          modification_id: string
+        }
+        Insert: {
+          characteristic_value_id: string
+          id?: string
+          modification_id: string
+        }
+        Update: {
+          characteristic_value_id?: string
+          id?: string
+          modification_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "modification_values_characteristic_value_id_fkey"
+            columns: ["characteristic_value_id"]
+            isOneToOne: false
+            referencedRelation: "characteristic_values"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "modification_values_modification_id_fkey"
+            columns: ["modification_id"]
+            isOneToOne: false
+            referencedRelation: "product_modifications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_characteristics: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          product_id: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name?: string
+          product_id: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_characteristics_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_modifications: {
+        Row: {
+          article_number: string | null
+          barcode: string | null
+          buy_price: number | null
+          created_at: string
+          id: string
+          image_url: string | null
+          name: string
+          product_id: string
+          sale_price: number | null
+        }
+        Insert: {
+          article_number?: string | null
+          barcode?: string | null
+          buy_price?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          product_id: string
+          sale_price?: number | null
+        }
+        Update: {
+          article_number?: string | null
+          barcode?: string | null
+          buy_price?: number | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          product_id?: string
+          sale_price?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_modifications_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           article_number: string | null

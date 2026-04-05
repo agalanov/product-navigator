@@ -5,6 +5,7 @@ import {
 import { useState } from "react";
 import { useProduct } from "@/hooks/useProduct";
 import ProductGeneralTab from "./product/ProductGeneralTab";
+import ProductModificationsTab from "./product/ProductModificationsTab";
 
 const ProductEditForm = () => {
   const { product, productId, saving, updateField, save, resetProduct } = useProduct();

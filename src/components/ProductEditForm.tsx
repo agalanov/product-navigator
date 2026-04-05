@@ -77,15 +77,7 @@ const ProductEditForm = () => {
         )}
 
         {activeTab === "modifications" && (
-          <div className="p-4">
-            <div className="bg-card border border-border rounded p-8 text-center">
-              <p className="text-muted-foreground text-sm mb-3">Модификации не созданы</p>
-              <button className="ms-btn-primary flex items-center gap-1.5 mx-auto">
-                <Plus className="h-3.5 w-3.5" />
-                Создать модификацию
-              </button>
-            </div>
-          </div>
+          <ProductModificationsTab productId={productId} />
         )}
 
         {activeTab === "stock" && (

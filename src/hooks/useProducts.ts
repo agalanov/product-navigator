@@ -13,6 +13,7 @@ export interface ProductRow {
   buy_price: number | null;
   min_stock: number | null;
   updated_at: string;
+  modification_count: number;
 }
 
 export function useProducts() {

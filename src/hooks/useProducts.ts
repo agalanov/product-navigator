@@ -36,12 +36,7 @@ export function useProducts() {
       setProducts(data.map((p: any) => ({
         ...p,
         modification_count: p.product_modifications?.[0]?.count ?? 0,
-        product_modifications: undefined,
       })));
-    }
-
-    if (!error && data) {
-      setProducts(data);
     }
     setLoading(false);
   };

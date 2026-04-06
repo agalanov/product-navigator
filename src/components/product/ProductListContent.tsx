@@ -195,6 +195,7 @@ const ProductListContent = () => {
                 <th className="text-left py-2 px-3 font-medium text-muted-foreground">Ед.</th>
                 <th className="text-left py-2 px-3 font-medium text-muted-foreground">Группа</th>
                 <th className="text-left py-2 px-3 font-medium text-muted-foreground">Поставщик</th>
+                <th className="text-center py-2 px-3 font-medium text-muted-foreground">Модиф.</th>
                 <th className="text-right py-2 px-3 font-medium text-muted-foreground">Цена продажи</th>
                 <th className="text-right py-2 px-3 font-medium text-muted-foreground">Цена закупки</th>
               </tr>

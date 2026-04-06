@@ -231,6 +231,37 @@ const ProductModificationsTab = ({ productId }: Props) => {
                     key={mod.id}
                     className="border-b border-border hover:bg-muted/50"
                   >
+                    <td className="py-1.5 px-3">
+                      <div className="flex items-center justify-center">
+                        {uploadingModId === mod.id ? (
+                          <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                        ) : mod.image_url ? (
+                          <div className="relative group w-9 h-9">
+                            <img
+                              src={mod.image_url}
+                              alt={mod.name}
+                              className="w-9 h-9 object-cover rounded border border-border"
+                            />
+                            <button
+                              onClick={() => handleRemoveModImage(mod.id, mod.image_url)}
+                              className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <X className="h-2.5 w-2.5" />
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => {
+                              setActiveModForUpload(mod.id);
+                              fileInputRef.current?.click();
+                            }}
+                            className="w-9 h-9 border border-dashed border-border rounded flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground/50 transition-colors"
+                          >
+                            <ImagePlus className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
                     <td className="py-1.5 px-3 font-medium text-foreground">
                       {mod.name}
                     </td>

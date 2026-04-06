@@ -195,6 +195,9 @@ const ProductModificationsTab = ({ productId }: Props) => {
             <table className="w-full text-[13px]">
               <thead>
                 <tr className="border-b border-border">
+                  <th className="text-center py-2 px-3 font-medium text-muted-foreground w-14">
+                    Фото
+                  </th>
                   <th className="text-left py-2 px-3 font-medium text-muted-foreground">
                     Название
                   </th>

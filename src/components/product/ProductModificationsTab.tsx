@@ -25,6 +25,42 @@ const ProductModificationsTab = ({ productId }: Props) => {
   const [newCharName, setNewCharName] = useState("");
   const [newValues, setNewValues] = useState<Record<string, string>>({});
   const [editingMod, setEditingMod] = useState<string | null>(null);
+  const [uploadingModId, setUploadingModId] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [activeModForUpload, setActiveModForUpload] = useState<string | null>(null);
+
+  const handleModImageUpload = async (modId: string, file: File) => {
+    setUploadingModId(modId);
+    try {
+      const ext = file.name.split(".").pop();
+      const path = `modifications/${modId}/${Date.now()}.${ext}`;
+      const { error: upErr } = await supabase.storage
+        .from("product-images")
+        .upload(path, file, { upsert: true });
+      if (upErr) throw upErr;
+      const { data: urlData } = supabase.storage
+        .from("product-images")
+        .getPublicUrl(path);
+      await updateModification(modId, "image_url", urlData.publicUrl);
+      toast.success("Фото загружено");
+    } catch {
+      toast.error("Ошибка загрузки фото");
+    } finally {
+      setUploadingModId(null);
+    }
+  };
+
+  const handleRemoveModImage = async (modId: string, imageUrl: string) => {
+    try {
+      const pathMatch = imageUrl.split("/product-images/")[1];
+      if (pathMatch) {
+        await supabase.storage.from("product-images").remove([pathMatch]);
+      }
+      await updateModification(modId, "image_url", "");
+    } catch {
+      toast.error("Ошибка удаления фото");
+    }
+  };
 
   if (!productId) {
     return (

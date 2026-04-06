@@ -1,6 +1,8 @@
-import { Plus, Trash2, RefreshCw, X, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { Plus, Trash2, RefreshCw, X, Loader2, ImagePlus } from "lucide-react";
+import { useState, useRef } from "react";
 import { useModifications } from "@/hooks/useModifications";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface Props {
   productId?: string;

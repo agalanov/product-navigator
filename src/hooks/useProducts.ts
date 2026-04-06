@@ -29,8 +29,16 @@ export function useProducts() {
     setLoading(true);
     const { data, error } = await supabase
       .from("products")
-      .select("id, name, article_number, barcode, unit, product_group, supplier, sale_price, buy_price, min_stock, updated_at")
+      .select("id, name, article_number, barcode, unit, product_group, supplier, sale_price, buy_price, min_stock, updated_at, product_modifications(count)")
       .order("updated_at", { ascending: false });
+
+    if (!error && data) {
+      setProducts(data.map((p: any) => ({
+        ...p,
+        modification_count: p.product_modifications?.[0]?.count ?? 0,
+        product_modifications: undefined,
+      })));
+    }
 
     if (!error && data) {
       setProducts(data);

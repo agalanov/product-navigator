@@ -338,6 +338,21 @@ const ProductModificationsTab = ({ productId }: Props) => {
           </div>
         </div>
       )}
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file && activeModForUpload) {
+            handleModImageUpload(activeModForUpload, file);
+          }
+          e.target.value = "";
+          setActiveModForUpload(null);
+        }}
+      />
     </div>
   );
 };

@@ -22,6 +22,7 @@ const menuItems: MenuItem[] = [
     label: "Закупки",
     children: [
       { label: "Заказы поставщикам", path: "/purchases" },
+      { label: "Счета поставщиков", path: "/invoices-in" },
     ]
   },
   { 

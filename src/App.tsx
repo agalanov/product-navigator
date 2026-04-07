@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Index from "./pages/Index.tsx";
 import ProductList from "./pages/ProductList.tsx";
+import PurchaseOrderList from "./pages/PurchaseOrderList.tsx";
+import PurchaseOrderEdit from "./pages/PurchaseOrderEdit.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";

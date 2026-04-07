@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Index from "./pages/Index.tsx";
 import ProductList from "./pages/ProductList.tsx";
+import PurchaseOrderList from "./pages/PurchaseOrderList.tsx";
+import PurchaseOrderEdit from "./pages/PurchaseOrderEdit.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -44,6 +46,9 @@ const App = () => (
           <Route path="/products" element={<ProtectedRoute><ProductList /></ProtectedRoute>} />
           <Route path="/products/new" element={<ProtectedRoute><Index /></ProtectedRoute>} />
           <Route path="/products/:id" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+          <Route path="/purchases" element={<ProtectedRoute><PurchaseOrderList /></ProtectedRoute>} />
+          <Route path="/purchases/new" element={<ProtectedRoute><PurchaseOrderEdit /></ProtectedRoute>} />
+          <Route path="/purchases/:id" element={<ProtectedRoute><PurchaseOrderEdit /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -242,6 +242,105 @@ export type Database = {
         }
         Relationships: []
       }
+      purchase_order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          price: number
+          product_id: string | null
+          product_name: string
+          quantity: number
+          sum: number
+          vat_rate: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          price?: number
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          sum?: number
+          vat_rate?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          price?: number
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          sum?: number
+          vat_rate?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_orders: {
+        Row: {
+          comment: string | null
+          created_at: string
+          currency: string | null
+          id: string
+          order_date: string
+          order_number: string
+          organization: string | null
+          status: string
+          supplier: string | null
+          total_sum: number | null
+          updated_at: string
+          user_id: string
+          warehouse: string | null
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          order_date?: string
+          order_number?: string
+          organization?: string | null
+          status?: string
+          supplier?: string | null
+          total_sum?: number | null
+          updated_at?: string
+          user_id?: string
+          warehouse?: string | null
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          order_date?: string
+          order_number?: string
+          organization?: string | null
+          status?: string
+          supplier?: string | null
+          total_sum?: number | null
+          updated_at?: string
+          user_id?: string
+          warehouse?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -17,7 +17,13 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
   { icon: ShoppingCart, label: "Заказы" },
   { icon: ArrowUpRight, label: "Продажи" },
-  { icon: ArrowDownLeft, label: "Закупки" },
+  { 
+    icon: ArrowDownLeft, 
+    label: "Закупки",
+    children: [
+      { label: "Заказы поставщикам", path: "/purchases" },
+    ]
+  },
   { 
     icon: Package, 
     label: "Товары",

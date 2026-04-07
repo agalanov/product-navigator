@@ -46,6 +46,9 @@ const App = () => (
           <Route path="/products" element={<ProtectedRoute><ProductList /></ProtectedRoute>} />
           <Route path="/products/new" element={<ProtectedRoute><Index /></ProtectedRoute>} />
           <Route path="/products/:id" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+          <Route path="/purchases" element={<ProtectedRoute><PurchaseOrderList /></ProtectedRoute>} />
+          <Route path="/purchases/new" element={<ProtectedRoute><PurchaseOrderEdit /></ProtectedRoute>} />
+          <Route path="/purchases/:id" element={<ProtectedRoute><PurchaseOrderEdit /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,5 +1,5 @@
 import {
-  Save, X, Trash2, Plus, ChevronRight, Loader2, MoreHorizontal
+  Save, X, Trash2, Plus, ChevronRight, Loader2, PackageCheck
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";

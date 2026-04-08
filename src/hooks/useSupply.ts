@@ -190,8 +190,46 @@ export function useSupply(editId?: string) {
     return true;
   };
 
+  const fillFromPurchaseOrder = async (orderId: string) => {
+    const { data: po } = await supabase
+      .from("purchase_orders")
+      .select("*")
+      .eq("id", orderId)
+      .single();
+    if (po) {
+      setSupply((prev) => ({
+        ...prev,
+        supplier: po.supplier || "",
+        warehouse: po.warehouse || "Основной склад",
+        organization: po.organization || "",
+        currency: po.currency || "RUB",
+        comment: po.comment || "",
+      }));
+    }
+    const { data: poItems } = await supabase
+      .from("purchase_order_items")
+      .select("*")
+      .eq("order_id", orderId)
+      .order("created_at", { ascending: true });
+    if (poItems && poItems.length > 0) {
+      const mapped = poItems.map((i: any) => ({
+        id: crypto.randomUUID(),
+        product_id: i.product_id || null,
+        product_name: i.product_name || "",
+        quantity: i.quantity || 1,
+        price: i.price || 0,
+        vat_rate: i.vat_rate || "Без НДС",
+        sum: i.sum || 0,
+      }));
+      setItems(mapped);
+      recalcTotal(mapped);
+    }
+    toast.success("Данные заполнены из заказа поставщику");
+  };
+
   return {
     supply, supplyId, items, saving, loading, deleting,
     updateField, addItem, updateItem, removeItem, save, deleteSupply,
+    fillFromPurchaseOrder,
   };
 }

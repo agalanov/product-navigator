@@ -85,6 +85,12 @@ const SupplyEditForm = ({ editId }: Props) => {
             </AlertDialogContent>
           </AlertDialog>
         )}
+        {!supplyId && (
+          <button className="ms-btn-secondary flex items-center gap-1.5" onClick={() => setPoDialogOpen(true)}>
+            <FileInput className="h-3.5 w-3.5" />
+            На основании
+          </button>
+        )}
         <div className="flex-1" />
         <button className="ms-btn-secondary p-1.5" onClick={() => navigate("/supplies")}>
           <X className="h-4 w-4" />
@@ -97,6 +103,12 @@ const SupplyEditForm = ({ editId }: Props) => {
         <ChevronRight className="h-3 w-3" />
         <span>{supplyId ? (supply.supply_number || "Приёмка") : "Новая приёмка"}</span>
       </div>
+
+      <SelectPurchaseOrderDialog
+        open={poDialogOpen}
+        onClose={() => setPoDialogOpen(false)}
+        onSelect={(orderId) => fillFromPurchaseOrder(orderId)}
+      />
 
       {/* Form */}
       <div className="flex-1 overflow-y-auto">

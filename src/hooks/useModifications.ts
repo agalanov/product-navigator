@@ -185,9 +185,10 @@ export function useModifications(productId?: string) {
   };
 
   const updateModification = async (modId: string, field: string, value: string | number) => {
+    const updateData: Record<string, string | number> = { [field]: value };
     const { error } = await supabase
       .from("product_modifications")
-      .update({ [field]: value })
+      .update(updateData as any)
       .eq("id", modId);
     if (error) { toast.error("Ошибка обновления"); return; }
     await fetchData();

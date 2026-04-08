@@ -451,6 +451,101 @@ export type Database = {
           },
         ]
       }
+      supplies: {
+        Row: {
+          comment: string | null
+          created_at: string
+          currency: string | null
+          id: string
+          organization: string | null
+          purchase_order_id: string | null
+          status: string
+          supplier: string | null
+          supply_date: string
+          supply_number: string
+          total_sum: number | null
+          updated_at: string
+          user_id: string
+          warehouse: string | null
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          organization?: string | null
+          purchase_order_id?: string | null
+          status?: string
+          supplier?: string | null
+          supply_date?: string
+          supply_number?: string
+          total_sum?: number | null
+          updated_at?: string
+          user_id?: string
+          warehouse?: string | null
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          organization?: string | null
+          purchase_order_id?: string | null
+          status?: string
+          supplier?: string | null
+          supply_date?: string
+          supply_number?: string
+          total_sum?: number | null
+          updated_at?: string
+          user_id?: string
+          warehouse?: string | null
+        }
+        Relationships: []
+      }
+      supply_items: {
+        Row: {
+          created_at: string
+          id: string
+          price: number
+          product_id: string | null
+          product_name: string
+          quantity: number
+          sum: number
+          supply_id: string
+          vat_rate: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          price?: number
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          sum?: number
+          supply_id: string
+          vat_rate?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          price?: number
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          sum?: number
+          supply_id?: string
+          vat_rate?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "supply_items_supply_id_fkey"
+            columns: ["supply_id"]
+            isOneToOne: false
+            referencedRelation: "supplies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

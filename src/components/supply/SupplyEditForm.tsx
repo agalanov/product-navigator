@@ -22,8 +22,21 @@ const SupplyEditForm = ({ editId }: Props) => {
   const {
     supply, supplyId, items, saving, loading, deleting,
     updateField, addItem, updateItem, removeItem, save, deleteSupply,
+    fillFromPurchaseOrder,
   } = useSupply(editId);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [poDialogOpen, setPoDialogOpen] = useState(false);
+
+  // Auto-fill from PO if fromOrder query param is present
+  const [autoFilled, setAutoFilled] = useState(false);
+  if (!editId && !autoFilled) {
+    const fromOrder = searchParams.get("fromOrder");
+    if (fromOrder) {
+      setAutoFilled(true);
+      fillFromPurchaseOrder(fromOrder);
+    }
+  }
 
   const handleSave = async () => {
     const id = await save();

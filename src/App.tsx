@@ -10,6 +10,8 @@ import PurchaseOrderList from "./pages/PurchaseOrderList.tsx";
 import PurchaseOrderEdit from "./pages/PurchaseOrderEdit.tsx";
 import SupplierInvoiceList from "./pages/SupplierInvoiceList.tsx";
 import SupplierInvoiceEdit from "./pages/SupplierInvoiceEdit.tsx";
+import SupplyList from "./pages/SupplyList.tsx";
+import SupplyEdit from "./pages/SupplyEdit.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";

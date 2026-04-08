@@ -1,8 +1,10 @@
 import {
-  Save, X, Trash2, Plus, ChevronRight, Loader2
+  Save, X, Trash2, Plus, ChevronRight, Loader2, FileInput
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useSupply } from "@/hooks/useSupply";
+import SelectPurchaseOrderDialog from "@/components/supply/SelectPurchaseOrderDialog";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel,
   AlertDialogContent, AlertDialogDescription, AlertDialogFooter,

@@ -1,8 +1,10 @@
 import {
-  Save, X, Trash2, Plus, ChevronRight, Loader2
+  Save, X, Trash2, Plus, ChevronRight, Loader2, FileInput
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useSupply } from "@/hooks/useSupply";
+import SelectPurchaseOrderDialog from "@/components/supply/SelectPurchaseOrderDialog";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel,
   AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
@@ -20,8 +22,21 @@ const SupplyEditForm = ({ editId }: Props) => {
   const {
     supply, supplyId, items, saving, loading, deleting,
     updateField, addItem, updateItem, removeItem, save, deleteSupply,
+    fillFromPurchaseOrder,
   } = useSupply(editId);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [poDialogOpen, setPoDialogOpen] = useState(false);
+
+  // Auto-fill from PO if fromOrder query param is present
+  const [autoFilled, setAutoFilled] = useState(false);
+  if (!editId && !autoFilled) {
+    const fromOrder = searchParams.get("fromOrder");
+    if (fromOrder) {
+      setAutoFilled(true);
+      fillFromPurchaseOrder(fromOrder);
+    }
+  }
 
   const handleSave = async () => {
     const id = await save();
@@ -70,6 +85,12 @@ const SupplyEditForm = ({ editId }: Props) => {
             </AlertDialogContent>
           </AlertDialog>
         )}
+        {!supplyId && (
+          <button className="ms-btn-secondary flex items-center gap-1.5" onClick={() => setPoDialogOpen(true)}>
+            <FileInput className="h-3.5 w-3.5" />
+            На основании
+          </button>
+        )}
         <div className="flex-1" />
         <button className="ms-btn-secondary p-1.5" onClick={() => navigate("/supplies")}>
           <X className="h-4 w-4" />
@@ -82,6 +103,12 @@ const SupplyEditForm = ({ editId }: Props) => {
         <ChevronRight className="h-3 w-3" />
         <span>{supplyId ? (supply.supply_number || "Приёмка") : "Новая приёмка"}</span>
       </div>
+
+      <SelectPurchaseOrderDialog
+        open={poDialogOpen}
+        onClose={() => setPoDialogOpen(false)}
+        onSelect={(orderId) => fillFromPurchaseOrder(orderId)}
+      />
 
       {/* Form */}
       <div className="flex-1 overflow-y-auto">

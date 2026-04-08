@@ -71,6 +71,15 @@ const PurchaseOrderEditForm = ({ editId }: Props) => {
             </AlertDialogContent>
           </AlertDialog>
         )}
+        {orderId && (
+          <button
+            className="ms-btn-secondary flex items-center gap-1.5"
+            onClick={() => navigate(`/supplies/new?fromOrder=${orderId}`)}
+          >
+            <PackageCheck className="h-3.5 w-3.5" />
+            Создать приёмку
+          </button>
+        )}
         <div className="flex-1" />
         <button className="ms-btn-secondary p-1.5" onClick={() => navigate("/purchases")}>
           <X className="h-4 w-4" />
